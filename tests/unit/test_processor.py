@@ -1,7 +1,7 @@
 """Unit tests for extproc/server.py
 
 Focus: pure helpers and JSON handling.
-gRPC iterator 통합 테스트는 scripts/verify-step4.sh에서 커버.
+gRPC iterator 통합 동작은 kind 클러스터에서 수동 검증 (MIGRATION_GUIDE.md 참고).
 
 Run:
     pip install pytest redis

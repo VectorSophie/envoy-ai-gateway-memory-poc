@@ -97,11 +97,11 @@ Request headers: `x-session-id` (required, memory key), `x-ai-eg-model` (routing
 ## Tests
 
 ```bash
-pip install pytest redis
+pip install -r memory-service/requirements.txt pytest httpx fakeredis
 pytest tests/unit -v
 ```
 
-The unit tests cover the ext_proc helpers only (history truncation, header and response JSON parsing, SSE detection, Redis TLS options and failure handling); they do not need a running Redis or the Envoy protobuf modules. End-to-end behaviour was verified manually on kind (see MIGRATION_GUIDE.md).
+`test_processor.py` covers the ext_proc helpers (history truncation, header and response JSON parsing, SSE detection, Redis TLS options and failure handling) without the Envoy protobuf modules; `test_memory_service.py` exercises the memory-service REST API against fakeredis. Neither needs a running Redis. End-to-end behaviour through the gateway was verified manually on kind (see MIGRATION_GUIDE.md).
 
 ## Limitations
 
